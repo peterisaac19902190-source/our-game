@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Our Love Game ❤️</title>
+
+<style>
+body{
+font-family: Arial;
+background: linear-gradient(to right,#ff758c,#ff7eb3);
+text-align:center;
+color:white;
+padding-top:50px;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+padding:15px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.truth{background:#4CAF50;color:white;}
+.dare{background:#ff5722;color:white;}
+.flirt{background:#9c27b0;color:white;}
+
+#question{
+margin-top:30px;
+font-size:24px;
+background:white;
+color:black;
+display:inline-block;
+padding:20px;
+border-radius:10px;
+}
+
+textarea{
+margin-top:20px;
+width:300px;
+height:100px;
+border-radius:10px;
+padding:10px;
+font-size:16px;
+}
+
+#answers{
+margin-top:30px;
+background:white;
+color:black;
+padding:15px;
+border-radius:10px;
+width:60%;
+margin-left:auto;
+margin-right:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Our Game ❤️</h1>
+<p>Let's play together</p>
+
+<button class="truth" onclick="truth()">Truth</button>
+<button class="dare" onclick="dare()">Dare</button>
+<button class="flirt" onclick="flirt()">Flirty Question</button>
+
+<div id="question">Press a button to get a question</div>
+
+<br>
+
+<textarea id="answer" placeholder="Type your answer here..."></textarea>
+
+<br>
+
+<button onclick="saveAnswer()">Save Answer</button>
+
+<div id="answers">
+<h3>Our Answers</h3>
+<ul id="answerList"></ul>
+</div>
+
+<script>
+
+let truths = [
+"What's something you've never told me?",
+"What do you like most about me?",
+"What's your biggest dream?",
+"Who was your first crush?"
+];
+
+let dares = [
+"Send me a funny selfie",
+"Sing a song for 10 seconds",
+"Tell me something cute about me"
+];
+
+let flirts = [
+"When did you first start liking me?",
+"What would you do if we were alone right now?",
+"Describe our perfect date"
+];
+
+let currentQuestion = "";
+
+function truth(){
+currentQuestion = truths[Math.floor(Math.random()*truths.length)];
+document.getElementById("question").innerText = currentQuestion;
+}
+
+function dare(){
+currentQuestion = dares[Math.floor(Math.random()*dares.length)];
+document.getElementById("question").innerText = currentQuestion;
+}
+
+function flirt(){
+currentQuestion = flirts[Math.floor(Math.random()*flirts.length)];
+document.getElementById("question").innerText = currentQuestion;
+}
+
+function saveAnswer(){
+let answer = document.getElementById("answer").value;
+
+if(answer === ""){
+alert("Write an answer first!");
+return;
+}
+
+let li = document.createElement("li");
+li.innerText = currentQuestion + " → " + answer;
+
+document.getElementById("answerList").appendChild(li);
+
+document.getElementById("answer").value = "";
+}
+
+</script>
+
+</body>
+</html>
